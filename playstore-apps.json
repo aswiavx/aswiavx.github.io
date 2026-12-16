@@ -1,0 +1,115 @@
+{
+    "developerId":  "ASWI AVX",
+    "developerUrl":  "https://play.google.com/store/apps/developer?id=ASWI+AVX\u0026hl=en_IN",
+    "lastSynced":  "2026-12-17T00:53:46+05:30",
+    "apps":  [
+                 {
+                     "id":  "com-aswiavx-deal_close_calculator",
+                     "packageId":  "com.aswiavx.deal_close_calculator",
+                     "title":  "Deal Close Calculator",
+                     "category":  "mobile",
+                     "badge":  "PLAY STORE | FINANCE",
+                     "badgeTone":  "cyan",
+                     "version":  "v1.0.7",
+                     "iconUrl":  "assets/icons/com-aswiavx-deal_close_calculator.webp",
+                     "playStoreUrl":  "https://play.google.com/store/apps/details?id=com.aswiavx.deal_close_calculator\u0026hl=en_IN",
+                     "shortDesc":  "All-in-one vehicle loan and EMI calculator built for auto finance agents and dealerships—works 100% offline on the field.",
+                     "features":  [
+                                      "Instant vehicle EMI math using price, down payment, and interest rate",
+                                      "Includes processing fees, PAC, VAS, documentation, and insurance costs",
+                                      "Works 100% offline with flexible monthly or yearly repayment plans"
+                                  ],
+                     "metrics":  [
+                                     {
+                                         "label":  "Version",
+                                         "value":  "1.0.7"
+                                     },
+                                     {
+                                         "label":  "Offline Ready",
+                                         "value":  "100%"
+                                     },
+                                     {
+                                         "label":  "Platform",
+                                         "value":  "Android 7.0+"
+                                     }
+                                 ],
+                     "tags":  [
+                                  "Vehicle EMI",
+                                  "Loan \u0026 Fees",
+                                  "Offline App"
+                              ]
+                 },
+                 {
+                     "id":  "com-aswiavx-credit_shield_calculator",
+                     "packageId":  "com.aswiavx.credit_shield_calculator",
+                     "title":  "Credit Shield Calculator",
+                     "category":  "mobile",
+                     "badge":  "PLAY STORE | FINANCE",
+                     "badgeTone":  "emerald",
+                     "version":  "v1.0.5",
+                     "iconUrl":  "assets/icons/com-aswiavx-credit_shield_calculator.webp",
+                     "playStoreUrl":  "https://play.google.com/store/apps/details?id=com.aswiavx.credit_shield_calculator\u0026hl=en_IN",
+                     "shortDesc":  "Fast operations app for loan and risk teams to estimate credit shield premiums, analyze fund costs, and check borrower risk in seconds.",
+                     "features":  [
+                                      "Quick credit shield premium estimates by loan amount and tenure",
+                                      "Built-in risk checks and internal operational cost breakdown",
+                                      "Replaces slow spreadsheets with clean, standardized calculations"
+                                  ],
+                     "metrics":  [
+                                     {
+                                         "label":  "Version",
+                                         "value":  "1.0.5"
+                                     },
+                                     {
+                                         "label":  "Use Case",
+                                         "value":  "Ops \u0026 Risk"
+                                     },
+                                     {
+                                         "label":  "Platform",
+                                         "value":  "Android 7.0+"
+                                     }
+                                 ],
+                     "tags":  [
+                                  "Risk Check",
+                                  "Premium Math",
+                                  "Operations"
+                              ]
+                 },
+                 {
+                     "id":  "vehicle-grid",
+                     "packageId":  "",
+                     "title":  "Vehicle Grid",
+                     "category":  "mobile",
+                     "badge":  "PLAY STORE | UTILITY",
+                     "badgeTone":  "indigo",
+                     "version":  "Live",
+                     "iconUrl":  "assets/icons/vehicle-grid.svg",
+                     "playStoreUrl":  "https://play.google.com/store/apps/developer?id=ASWI+AVX\u0026hl=en_IN",
+                     "shortDesc":  "Smart vehicle grid utility to upload Excel or CSV sheets, search by model, fuel, or engine, compare loan tenures, and export clean results.",
+                     "features":  [
+                                      "Upload Excel or CSV vehicle data sheets quickly and securely",
+                                      "Smart search and filters by model, manufacturer, engine, or fuel type",
+                                      "Compare loan values across multiple tenures and export anytime"
+                                  ],
+                     "metrics":  [
+                                     {
+                                         "label":  "Data Input",
+                                         "value":  "Excel / CSV"
+                                     },
+                                     {
+                                         "label":  "Comparison",
+                                         "value":  "Multi-Tenure"
+                                     },
+                                     {
+                                         "label":  "Platform",
+                                         "value":  "Android App"
+                                     }
+                                 ],
+                     "tags":  [
+                                  "Excel / CSV",
+                                  "Smart Search",
+                                  "Tenure Grid"
+                              ]
+                 }
+             ]
+}

@@ -1,283 +1,694 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en" data-theme="light">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ASWI AVX | Building Smart Software Solutions</title>
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        brand: {
-                            50: '#f0f7ff',
-                            100: '#e0effe',
-                            600: '#2563eb',
-                            700: '#1d4ed8',
-                            900: '#1e3a8a',
-                            darkBg: '#0b0f19',
-                            cardBg: '#161b26'
-                        }
-                    }
-                }
-            }
-        }
-    </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://play-lh.googleusercontent.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';" />
+  <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>Aswi Avx — Mobile Utility &amp; AI Web Software Engineering</title>
+  <meta name="description" content="Aswi Avx builds next-generation mobile utility software and AI-powered web applications engineered for speed, precision, and scale." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2322252a'/%3E%3Cstop offset='100%25' stop-color='%23668f63'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%23eceeef'/%3E%3Cpath d='M32 12L50 48H41L32 29L23 48H14L32 12Z' fill='url(%23g)'/%3E%3Cpath d='M22 40L42 40' stroke='%23ffffff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
 </head>
-<body class="bg-brand-darkBg text-slate-100 font-sans antialiased selection:bg-brand-600 selection:text-white">
+<body>
+  <!-- High-tech quick boot preloader -->
+  <div id="preloader" class="preloader" aria-hidden="true">
+    <div class="preloader-inner">
+      <div class="preloader-logo">
+        <svg viewBox="0 0 48 48" width="44" height="44" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="bootGrad" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#22252a" />
+              <stop offset="100%" stop-color="#668f63" />
+            </linearGradient>
+          </defs>
+          <path d="M24 6L42 40H34L24 21L14 40H6L24 6Z" stroke="url(#bootGrad)" stroke-width="2.5" stroke-linejoin="round" />
+          <path d="M16 33H32" stroke="#22252a" stroke-width="2.5" stroke-linecap="round" />
+        </svg>
+        <span class="preloader-brand">ASWI AVX</span>
+      </div>
+      <div class="preloader-bar-wrap">
+        <div class="preloader-bar" id="preloaderBar"></div>
+      </div>
+      <div class="preloader-status mono" id="preloaderText">INITIALIZING NEURAL CORE...</div>
+    </div>
+  </div>
 
-    <!-- Header / Navigation -->
-    <header class="sticky top-0 z-50 backdrop-blur-md bg-brand-darkBg/80 border-b border-slate-800">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-16">
-                <!-- Logo -->
-                <div class="flex items-center space-x-2">
-                    <span class="text-2xl font-black tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-indigo-500">ASWI AVX</span>
-                </div>
-                
-                <!-- Desktop Navigation -->
-                <nav class="hidden md:flex space-x-8 text-sm font-medium">
-                    <a href="#services" class="text-slate-300 hover:text-white transition duration-200">Services</a>
-                    <a href="#portfolio" class="text-slate-300 hover:text-white transition duration-200">Portfolio</a>
-                    <a href="#about" class="text-slate-300 hover:text-white transition duration-200">About</a>
-                </nav>
+  <!-- Ambient cursor spotlight & scroll progress -->
+  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
-                <!-- CTA Button Header -->
-                <div class="hidden md:flex items-center">
-                    <a href="#contact" class="px-5 py-2 text-sm font-medium text-white bg-brand-600 hover:bg-brand-700 rounded-lg transition duration-200 shadow-lg shadow-brand-600/20">
-                        Start Your Project
-                    </a>
-                </div>
+  <!-- Background fixed cyber-grid -->
+  <div class="bg-grid" aria-hidden="true"></div>
 
-                <!-- Mobile Menu Button -->
-                <div class="md:hidden">
-                    <button id="mobile-menu-btn" type="button" class="text-slate-400 hover:text-white focus:outline-none" aria-label="Toggle Menu">
-                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
-                        </svg>
-                    </button>
-                </div>
+  <!-- Navigation Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#hero" class="brand" aria-label="Aswi Avx Home">
+        <div class="brand-mark">
+          <svg viewBox="0 0 48 48" width="32" height="32" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="logoGrad" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#22252a" />
+                <stop offset="100%" stop-color="#5a6068" />
+              </linearGradient>
+            </defs>
+            <rect x="2" y="2" width="44" height="44" rx="14" fill="rgba(255,255,255,0.65)" stroke="rgba(255,255,255,0.9)" stroke-width="1.5" />
+            <path d="M24 10L37 36H31L24 21.5L17 36H11L24 10Z" fill="url(#logoGrad)" />
+            <path d="M17.5 31H30.5" stroke="#eceeef" stroke-width="2.5" stroke-linecap="round" />
+            <circle cx="24" cy="10" r="2.2" fill="#668f63" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">Aswi <span>Avx</span></span>
+          <span class="brand-sub mono">SOFTWARE LABS</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#capabilities" class="nav-link">Services</a>
+        <a href="#solutions" class="nav-link">Live Demo</a>
+        <a href="#projects" class="nav-link">Projects</a>
+        <a href="#pipeline" class="nav-link">How We Work</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch between Light and Dark mode" title="Switch Light / Dark Mode">
+          <span class="theme-pill active" data-theme-choice="light">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+            <span>Light</span>
+          </span>
+          <span class="theme-pill" data-theme-choice="dark">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            <span>Dark</span>
+          </span>
+        </button>
+        <a href="#contact" class="btn btn-primary btn-sm magnetic">
+          <span>Start a Project</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+        </a>
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <nav class="mobile-nav">
+      <a href="#capabilities" class="mobile-nav-link">Services</a>
+      <a href="#solutions" class="mobile-nav-link">Live Demo</a>
+      <a href="#projects" class="mobile-nav-link">Projects</a>
+      <a href="#pipeline" class="mobile-nav-link">How We Work</a>
+      <a href="#contact" class="mobile-nav-link">Contact</a>
+      <a href="#contact" class="btn btn-primary">Start a Project</a>
+    </nav>
+  </div>
+
+  <main>
+    <!-- HERO SECTION -->
+    <section id="hero" class="hero">
+      <canvas id="neuralCanvas" class="neural-canvas" aria-hidden="true"></canvas>
+      <div class="hero-aurora hero-aurora-1" aria-hidden="true"></div>
+      <div class="hero-aurora hero-aurora-2" aria-hidden="true"></div>
+
+      <div class="container hero-grid">
+        <div class="hero-content reveal">
+          <div class="status-badge">
+            <span class="pulse-dot"></span>
+            <span class="mono">WEB, MOBILE &amp; NO-CODE APP STUDIO</span>
+          </div>
+
+          <h1 class="hero-title">
+            <span>We Build</span>
+            <span class="gradient-text" id="rotatingFocus">Smart Web Apps</span>
+            <span>Powered by AI</span>
+          </h1>
+
+          <p class="hero-desc">
+            <strong>Aswi Avx</strong> builds fast mobile utility apps, AI-powered websites, and no-code tools that are simple to use and ready to grow your business.
+          </p>
+
+          <div class="hero-cta-row">
+            <a href="#projects" class="btn btn-primary btn-lg magnetic">
+              <span>See Our Work</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+            </a>
+            <a href="#solutions" class="btn btn-glass btn-lg magnetic">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+              <span>Try Interactive Demo</span>
+            </a>
+          </div>
+
+          <div class="hero-highlights">
+            <div class="highlight-chip">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#668f63" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+              <span>Web Development</span>
             </div>
+            <div class="highlight-chip">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#d98a2b" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12" y2="18.01"/></svg>
+              <span>Mobile App Development</span>
+            </div>
+            <div class="highlight-chip">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#cfa19c" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+              <span>No-Code App Development</span>
+            </div>
+          </div>
         </div>
 
-        <!-- Mobile Menu (Hidden by default) -->
-        <div id="mobile-menu" class="hidden md:hidden px-4 pt-2 pb-4 bg-brand-darkBg border-b border-slate-800">
-            <nav class="flex flex-col space-y-3">
-                <a href="#services" class="text-slate-300 hover:text-white text-base py-1">Services</a>
-                <a href="#portfolio" class="text-slate-300 hover:text-white text-base py-1">Portfolio</a>
-                <a href="#about" class="text-slate-300 hover:text-white text-base py-1">About</a>
-                <a href="#contact" class="inline-block text-center px-4 py-2 text-sm font-medium text-white bg-brand-600 hover:bg-brand-700 rounded-lg transition duration-200">
-                    Start Your Project
-                </a>
-            </nav>
+        <!-- Interactive Live Tech Console in Hero -->
+        <div class="hero-visual reveal" data-delay="150">
+          <div class="cyber-console tilt-card" data-tilt-max="6">
+            <div class="console-header">
+              <div class="console-dots">
+                <span class="dot red"></span>
+                <span class="dot yellow"></span>
+                <span class="dot green"></span>
+              </div>
+              <div class="console-title mono">aswi-avx-studio :: live</div>
+              <div class="console-live mono"><span class="pulse-dot sm"></span> ONLINE</div>
+            </div>
+
+            <div class="console-tabs" role="tablist">
+              <button type="button" class="console-tab active" data-tab="mobile" role="tab" aria-selected="true">Mobile App</button>
+              <button type="button" class="console-tab" data-tab="webai" role="tab" aria-selected="false">Web &amp; AI</button>
+              <button type="button" class="console-tab" data-tab="neural" role="tab" aria-selected="false">No-Code</button>
+            </div>
+
+            <div class="console-body">
+              <pre class="console-code mono" id="consoleCode"></pre>
+              <div class="console-telemetry">
+                <div class="telemetry-item">
+                  <span class="telemetry-label mono">LOAD SPEED</span>
+                  <span class="telemetry-val mono text-cyan" id="metricLatency">Fast</span>
+                </div>
+                <div class="telemetry-item">
+                  <span class="telemetry-label mono">RELIABILITY</span>
+                  <span class="telemetry-val mono text-emerald" id="metricThroughput">99.9%</span>
+                </div>
+                <div class="telemetry-item">
+                  <span class="telemetry-label mono">POWERED BY</span>
+                  <span class="telemetry-val mono text-indigo" id="metricMode">Smart AI</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="console-footer">
+              <div class="console-progress-wrap">
+                <span class="mono console-status-text" id="consoleStatusText">Ready to preview</span>
+                <div class="console-progress-track">
+                  <div class="console-progress-fill" id="consoleProgressFill"></div>
+                </div>
+              </div>
+              <button type="button" class="btn btn-sm btn-accent" id="runSimulationBtn">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                <span>Run Demo</span>
+              </button>
+            </div>
+          </div>
         </div>
-    </header>
+      </div>
 
-    <!-- Hero Section -->
-    <section class="relative overflow-hidden py-20 lg:py-32">
-        <!-- Background Elements -->
-        <div class="absolute inset-0 bg-[radial-gradient(circle_at_30%_30%,rgba(37,99,235,0.1),transparent_50%)]"></div>
-        <div class="absolute inset-0 bg-[radial-gradient(circle_at_80%_80%,rgba(99,102,241,0.08),transparent_50%)]"></div>
+      <!-- Scroll indicator -->
+      <a href="#stats" class="scroll-cue" aria-label="Scroll down">
+        <span class="scroll-mouse"><span></span></span>
+      </a>
+    </section>
 
-        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-brand-600/10 text-brand-400 border border-brand-600/20 mb-6">
-                Software & App Development Studio
-            </span>
-            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white mb-6 leading-tight">
-                Building Smart <br class="hidden sm:inline" />
-                <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-indigo-400 to-purple-500">
-                    Software Solutions
-                </span>
-            </h1>
-            <p class="max-w-2xl mx-auto text-base sm:text-lg text-slate-400 mb-10 leading-relaxed">
-                We design, build, and scale digital products that optimize your business processes, enhance user engagement, and drive growth.
+    <!-- METRICS & TECH STACK MARQUEE -->
+    <section id="stats" class="stats-section">
+      <div class="container">
+        <div class="stats-grid">
+          <div class="stat-card reveal">
+            <div class="stat-value"><span class="counter" data-target="45">0</span>+</div>
+            <div class="stat-label">Apps &amp; Websites Built</div>
+          </div>
+          <div class="stat-card reveal" data-delay="80">
+            <div class="stat-value">&lt;<span class="counter" data-target="40">0</span>ms</div>
+            <div class="stat-label">Fast App Response</div>
+          </div>
+          <div class="stat-card reveal" data-delay="160">
+            <div class="stat-value"><span class="counter" data-target="99">0</span>.9%</div>
+            <div class="stat-label">Smooth Uptime</div>
+          </div>
+          <div class="stat-card reveal" data-delay="240">
+            <div class="stat-value"><span class="counter" data-target="24">0</span>/7</div>
+            <div class="stat-label">Smart AI Automation</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Infinite Tech Stack Marquee -->
+      <div class="marquee-wrapper" aria-label="What we build with">
+        <div class="marquee-track">
+          <div class="tech-pill"><span class="tech-dot cyan"></span>Web Development</div>
+          <div class="tech-pill"><span class="tech-dot indigo"></span>Mobile App Development</div>
+          <div class="tech-pill"><span class="tech-dot emerald"></span>No-Code App Development</div>
+          <div class="tech-pill"><span class="tech-dot cyan"></span>Android &amp; iOS</div>
+          <div class="tech-pill"><span class="tech-dot indigo"></span>AI Chatbots</div>
+          <div class="tech-pill"><span class="tech-dot emerald"></span>Smart Automation</div>
+          <div class="tech-pill"><span class="tech-dot cyan"></span>Flutter &amp; React</div>
+          <div class="tech-pill"><span class="tech-dot indigo"></span>Fast Cloud Hosting</div>
+          <div class="tech-pill"><span class="tech-dot emerald"></span>Offline Phone Tools</div>
+          <div class="tech-pill"><span class="tech-dot cyan"></span>Custom Business Portals</div>
+          <!-- Duplicate for seamless loop -->
+          <div class="tech-pill"><span class="tech-dot cyan"></span>Web Development</div>
+          <div class="tech-pill"><span class="tech-dot indigo"></span>Mobile App Development</div>
+          <div class="tech-pill"><span class="tech-dot emerald"></span>No-Code App Development</div>
+          <div class="tech-pill"><span class="tech-dot cyan"></span>Android &amp; iOS</div>
+          <div class="tech-pill"><span class="tech-dot indigo"></span>AI Chatbots</div>
+          <div class="tech-pill"><span class="tech-dot emerald"></span>Smart Automation</div>
+          <div class="tech-pill"><span class="tech-dot cyan"></span>Flutter &amp; React</div>
+          <div class="tech-pill"><span class="tech-dot indigo"></span>Fast Cloud Hosting</div>
+          <div class="tech-pill"><span class="tech-dot emerald"></span>Offline Phone Tools</div>
+          <div class="tech-pill"><span class="tech-dot cyan"></span>Custom Business Portals</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES BENTO GRID -->
+    <section id="capabilities" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag mono">// WHAT WE DO</span>
+          <h2 class="section-title">Simple, Fast Software <span class="gradient-text">Built With AI</span></h2>
+          <p class="section-subtitle">
+            Whether you need a website, a mobile utility app, or a quick no-code solution, we build clean software that works effortlessly.
+          </p>
+        </div>
+
+        <div class="bento-grid services-stack">
+          <!-- Service Card 1: Web Development -->
+          <article class="bento-card bento-service tilt-card spotlight-card reveal">
+            <div class="service-top-split">
+              <div class="bento-content">
+                <div class="icon-badge cyan">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                </div>
+                <h3>Web Development</h3>
+                <p>Fast websites and AI web apps built to grow your business online.</p>
+              </div>
+              <!-- Animated Web & AI Flow Visual -->
+              <div class="mini-nodes" aria-hidden="true">
+                <div class="node-box n1 mono">Request</div>
+                <div class="node-line"><span class="node-packet"></span></div>
+                <div class="node-box n2 mono glow">Aswi AI</div>
+                <div class="node-line"><span class="node-packet delay"></span></div>
+                <div class="node-box n3 mono">Result</div>
+              </div>
+            </div>
+            <ul class="feature-list">
+              <li>Looks great on desktop and mobile</li>
+              <li>Built-in AI chat, dashboards, and smart tools</li>
+              <li>Fast loading, safe, and easy to manage</li>
+            </ul>
+          </article>
+
+          <!-- Service Card 2: Mobile App Development -->
+          <article class="bento-card bento-service tilt-card spotlight-card reveal" data-delay="80">
+            <div class="service-top-split">
+              <div class="bento-content">
+                <div class="icon-badge indigo">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="6" y="2" width="12" height="20" rx="2.5"/><line x1="12" y1="18" x2="12" y2="18.01"/></svg>
+                </div>
+                <h3>Mobile App Development</h3>
+                <p>Lightweight Android and iOS utility apps made for everyday speed.</p>
+              </div>
+              <!-- Animated Mini Phone Preview -->
+              <div class="mini-device" aria-hidden="true">
+                <div class="mini-device-notch"></div>
+                <div class="mini-device-screen">
+                  <div class="mini-app-top">
+                    <span class="mono">AVX</span>
+                    <span class="mini-pill">98%</span>
+                  </div>
+                  <div class="mini-ring-wrap">
+                    <svg class="mini-ring" viewBox="0 0 80 80">
+                      <circle cx="40" cy="40" r="32" class="ring-bg" />
+                      <circle cx="40" cy="40" r="32" class="ring-fill" />
+                    </svg>
+                    <span class="mini-ring-text mono">FAST</span>
+                  </div>
+                  <div class="mini-bars">
+                    <div class="mini-bar"><span style="width:86%"></span></div>
+                    <div class="mini-bar"><span style="width:68%"></span></div>
+                    <div class="mini-bar"><span style="width:94%"></span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <ul class="feature-list">
+              <li>Small app size that saves phone storage</li>
+              <li>Works smoothly even offline or on slow internet</li>
+              <li>Smart AI features right inside your phone</li>
+            </ul>
+          </article>
+
+          <!-- Service Card 3: No-Code App Development -->
+          <article class="bento-card bento-service tilt-card spotlight-card reveal" data-delay="160">
+            <div class="service-top-split">
+              <div class="bento-content">
+                <div class="icon-badge emerald">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M7 10V7a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v3"/><path d="M9 5V3h6v2"/></svg>
+                </div>
+                <h3>No-Code App Development</h3>
+                <p>Launch your business app or portal fast without long coding delays.</p>
+              </div>
+              <!-- Animated No-Code Builder Visual -->
+              <div class="mini-nocode" aria-hidden="true">
+                <div class="nocode-header">
+                  <span class="mono">NO-CODE</span>
+                  <span class="nocode-switch"><span></span></span>
+                </div>
+                <div class="nocode-blocks">
+                  <div class="nc-block b1">
+                    <span class="nc-dot sage"></span>
+                    <span class="mono">Form</span>
+                    <span class="nc-tag mono">UI</span>
+                  </div>
+                  <div class="nc-block b2">
+                    <span class="nc-dot amber"></span>
+                    <span class="mono">AI Bot</span>
+                    <span class="nc-tag mono">AI</span>
+                  </div>
+                  <div class="nc-block b3">
+                    <span class="nc-dot blush"></span>
+                    <span class="mono">App</span>
+                    <span class="nc-check mono">LIVE</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <ul class="feature-list">
+              <li>Go live in days instead of months</li>
+              <li>Easy-to-edit dashboards, forms, and lists</li>
+              <li>Connect payments, WhatsApp alerts, and AI easily</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE PLAYGROUND / LIVE DEMO -->
+    <section id="solutions" class="section section-alt">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag mono">// INTERACTIVE DEMO</span>
+          <h2 class="section-title">See How Our <span class="gradient-text">Apps &amp; AI Work</span></h2>
+          <p class="section-subtitle">
+            Pick one of our services below and click &ldquo;Run Demo&rdquo; to see how everything works step by step.
+          </p>
+        </div>
+
+        <div class="playground-panel reveal">
+          <div class="playground-sidebar">
+            <button type="button" class="blueprint-btn active" data-blueprint="utility">
+              <span class="bp-icon">📱</span>
+              <div>
+                <strong>Mobile App Development</strong>
+                <small>Smart Phone Utility &amp; Tools</small>
+              </div>
+            </button>
+            <button type="button" class="blueprint-btn" data-blueprint="webapp">
+              <span class="bp-icon">🌐</span>
+              <div>
+                <strong>Web Development + AI</strong>
+                <small>Smart Website &amp; Automation</small>
+              </div>
+            </button>
+            <button type="button" class="blueprint-btn" data-blueprint="vision">
+              <span class="bp-icon">⚡</span>
+              <div>
+                <strong>No-Code App Development</strong>
+                <small>Fast Launch Business App</small>
+              </div>
+            </button>
+          </div>
+
+          <div class="playground-stage">
+            <div class="stage-topbar">
+              <span class="mono stage-badge" id="stageBadge">DEMO :: MOBILE APP</span>
+              <button type="button" class="btn btn-sm btn-primary" id="triggerBlueprintBtn">
+                <span>Run Demo</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+              </button>
+            </div>
+
+            <div class="pipeline-visual" id="pipelineVisual">
+              <div class="pipe-step active" data-step="1">
+                <div class="pipe-node">01</div>
+                <div class="pipe-label" id="pipeStep1">Check Phone</div>
+              </div>
+              <div class="pipe-connector"><span></span></div>
+              <div class="pipe-step" data-step="2">
+                <div class="pipe-node">02</div>
+                <div class="pipe-label" id="pipeStep2">Smart AI Scan</div>
+              </div>
+              <div class="pipe-connector"><span></span></div>
+              <div class="pipe-step" data-step="3">
+                <div class="pipe-node">03</div>
+                <div class="pipe-label" id="pipeStep3">Instant Clean</div>
+              </div>
+            </div>
+
+            <div class="stage-output-grid">
+              <div class="output-card">
+                <span class="mono output-label">LIVE STEPS</span>
+                <div class="output-log mono" id="blueprintLog"></div>
+              </div>
+              <div class="output-card">
+                <span class="mono output-label">RESULTS</span>
+                <div class="telemetry-bars" id="blueprintMetrics"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURED PROJECTS / PORTFOLIO -->
+    <section id="projects" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag mono">// OUR WORK</span>
+          <h2 class="section-title">Built by <span class="gradient-text">Aswi Avx</span></h2>
+          <p class="section-subtitle">
+            Explore some of the mobile apps, AI websites, and no-code tools we build.
+          </p>
+        </div>
+
+        <div class="projects-controls reveal">
+          <div class="filter-bar" role="tablist" aria-label="Filter projects">
+            <button type="button" class="filter-btn active" data-filter="all">All Projects</button>
+            <button type="button" class="filter-btn" data-filter="mobile">Play Store Apps</button>
+            <button type="button" class="filter-btn" data-filter="web">Web &amp; AI</button>
+            <button type="button" class="filter-btn" data-filter="ai">No-Code</button>
+          </div>
+          <a href="https://play.google.com/store/apps/developer?id=ASWI+AVX&amp;hl=en_IN" target="_blank" rel="noopener noreferrer" class="playstore-dev-pill">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.6 2.3a1.4 1.4 0 0 0-.6 1.2v17c0 .5.2.9.6 1.2l.1.1 9.5-9.5v-.2L3.7 2.2l-.1.1zm12.7 13l-3.1-3.1v-.2l3.1-3.1.1.1 3.7 2.1c1.1.6 1.1 1.6 0 2.2l-3.7 2.1-.1-.1zM16.4 15.2L13.2 12 3.7 21.5c.4.4 1 .4 1.7 0l11-6.3zm0-6.4L5.4 2.5c-.7-.4-1.3-.4-1.7 0L13.2 12l3.2-3.2z"/></svg>
+            <span>ASWI AVX on Google Play</span>
+            <span class="mono sync-pill" id="playSyncStatus">SYNCED</span>
+          </a>
+        </div>
+
+        <div class="projects-grid" id="projectsGrid"></div>
+      </div>
+    </section>
+
+    <!-- HOW WE WORK TIMELINE -->
+    <section id="pipeline" class="section section-alt">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag mono">// HOW WE WORK</span>
+          <h2 class="section-title">From Your Idea to <span class="gradient-text">Working App</span></h2>
+          <p class="section-subtitle">
+            A clear, simple 4-step process so you always know what is happening next.
+          </p>
+        </div>
+
+        <div class="timeline-wrapper">
+          <div class="timeline-line" aria-hidden="true">
+            <div class="timeline-beam" id="timelineBeam"></div>
+          </div>
+
+          <div class="timeline-steps">
+            <div class="timeline-item reveal">
+              <div class="timeline-marker mono">01</div>
+              <div class="timeline-card spotlight-card">
+                <h3>Understand Your Goal</h3>
+                <p>We listen to your idea and choose the best path—a custom website, a mobile utility app, or a fast no-code build.</p>
+              </div>
+            </div>
+
+            <div class="timeline-item reveal" data-delay="80">
+              <div class="timeline-marker mono">02</div>
+              <div class="timeline-card spotlight-card">
+                <h3>Clean &amp; Simple Design</h3>
+                <p>We design modern, easy-to-use screens with smooth animations that feel great on both mobile phones and computers.</p>
+              </div>
+            </div>
+
+            <div class="timeline-item reveal" data-delay="160">
+              <div class="timeline-marker mono">03</div>
+              <div class="timeline-card spotlight-card">
+                <h3>Build &amp; Add Smart AI</h3>
+                <p>We develop your app or website with clean code or no-code tools and connect helpful AI features that save time.</p>
+              </div>
+            </div>
+
+            <div class="timeline-item reveal" data-delay="240">
+              <div class="timeline-marker mono">04</div>
+              <div class="timeline-card spotlight-card">
+                <h3>Test &amp; Go Live</h3>
+                <p>We test every button and screen for speed, fix any rough edges, and launch your software smoothly.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="contact-grid">
+          <div class="contact-info reveal">
+            <span class="section-tag mono">// START YOUR PROJECT</span>
+            <h2 class="section-title">Let&rsquo;s Build Your <span class="gradient-text">Next App</span></h2>
+            <p class="contact-desc">
+              Looking for a website, a mobile utility app, or a fast no-code tool powered by AI? Message Aswi Avx and let&rsquo;s bring your idea to life.
             </p>
-            
-            <div class="flex flex-col sm:flex-row justify-center items-center gap-4">
-                <a href="#contact" class="w-full sm:w-auto px-8 py-4 text-base font-semibold text-white bg-brand-600 hover:bg-brand-700 rounded-lg shadow-xl shadow-brand-600/20 transition-all duration-200 transform hover:-translate-y-0.5">
-                    Start Your Project
-                </a>
-                <a href="#portfolio" class="w-full sm:w-auto px-8 py-4 text-base font-semibold text-slate-300 hover:text-white bg-slate-800/60 hover:bg-slate-800 border border-slate-700/80 rounded-lg transition-all duration-200 transform hover:-translate-y-0.5">
-                    View Portfolio
-                </a>
+
+            <div class="contact-cards">
+              <div class="contact-mini-card">
+                <span class="mono label">EMAIL US</span>
+                <div class="value-row">
+                  <span id="studioEmail">hello@aswiavx.com</span>
+                  <button type="button" class="copy-btn" data-copy="hello@aswiavx.com" aria-label="Copy email address">Copy</button>
+                </div>
+              </div>
+              <div class="contact-mini-card">
+                <span class="mono label">WHAT WE BUILD</span>
+                <div class="value-row">
+                  <span>Web &bull; Mobile Apps &bull; No-Code</span>
+                </div>
+              </div>
+              <div class="contact-mini-card">
+                <span class="mono label">AVAILABILITY</span>
+                <div class="value-row">
+                  <span class="status-inline"><span class="pulse-dot sm"></span> <span>Open for New Projects</span></span>
+                </div>
+              </div>
             </div>
+          </div>
+
+          <div class="contact-form-wrap reveal" data-delay="120">
+            <form id="contactForm" class="contact-form" novalidate>
+              <div class="form-group">
+                <label class="mono">WHAT DO YOU NEED?</label>
+                <div class="scope-chips" id="scopeChips">
+                  <button type="button" class="scope-chip active" data-scope="Web Development">Web Development</button>
+                  <button type="button" class="scope-chip" data-scope="Mobile App Development">Mobile App</button>
+                  <button type="button" class="scope-chip" data-scope="No-Code App Development">No-Code App</button>
+                  <button type="button" class="scope-chip" data-scope="AI Features">AI Features</button>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="clientName" class="mono">YOUR NAME</label>
+                  <input type="text" id="clientName" name="name" maxlength="80" autocomplete="name" placeholder="e.g. Rohan Patil" required />
+                </div>
+                <div class="form-group">
+                  <label for="clientEmail" class="mono">EMAIL ADDRESS</label>
+                  <input type="email" id="clientEmail" name="email" maxlength="120" autocomplete="email" placeholder="you@company.com" required />
+                </div>
+              </div>
+
+              <!-- Anti-spam honeypot field (hidden from real users) -->
+              <div class="honeypot-field" aria-hidden="true">
+                <label for="companyWebsite">Leave this blank</label>
+                <input type="text" id="companyWebsite" name="website" tabindex="-1" autocomplete="off" />
+              </div>
+
+              <div class="form-group">
+                <label for="projectBrief" class="mono">TELL US ABOUT YOUR IDEA</label>
+                <textarea id="projectBrief" name="brief" rows="4" maxlength="1200" placeholder="Share what kind of website, mobile app, or no-code tool you want to build..." required></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-lg btn-block magnetic" id="submitBtn">
+                <span>Send Message</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+              </button>
+
+              <p class="privacy-note mono">Your details stay private &bull; Zero third-party tracking cookies</p>
+              <div class="form-feedback" id="formFeedback" role="status" aria-live="polite"></div>
+            </form>
+          </div>
         </div>
+      </div>
     </section>
+  </main>
 
-    <!-- Services Section -->
-    <section id="services" class="py-20 bg-slate-900/40 relative border-t border-slate-800/60">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-3xl mx-auto mb-16">
-                <h2 class="text-3xl font-bold tracking-tight text-white sm:text-4xl">Our Services</h2>
-                <p class="mt-4 text-slate-400">Comprehensive technology capabilities designed to scale your operations and elevate your digital experience.</p>
-            </div>
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-name">Aswi <span>Avx</span></span>
+        <p class="footer-tagline">Simple, fast Web, Mobile &amp; No-Code apps built with AI.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#capabilities">Services</a>
+        <a href="#solutions">Live Demo</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="footer-meta mono">
+        &copy; 2026 Aswi Avx. All rights reserved.
+      </div>
+    </div>
+  </footer>
 
-            <!-- Services Grid -->
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                
-                <!-- Service 1: Web Development -->
-                <div class="bg-brand-cardBg border border-slate-800 p-8 rounded-2xl hover:border-brand-600/50 transition-all duration-300 group">
-                    <div class="w-12 h-12 flex items-center justify-center bg-blue-500/10 text-blue-400 rounded-xl mb-6 group-hover:bg-brand-600 group-hover:text-white transition duration-300">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path>
-                        </svg>
-                    </div>
-                    <h3 class="text-xl font-bold text-white mb-3">Web Development</h3>
-                    <p class="text-slate-400 text-sm leading-relaxed">
-                        We build highly optimized, secure, and modern web applications tailored to your specific demands, ensuring responsive performance across all devices.
-                    </p>
-                </div>
+  <!-- PROJECT DETAILS MODAL -->
+  <div class="modal-backdrop" id="projectModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="modalClose" aria-label="Close modal">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+      <span class="project-type mono cyan" id="modalCategory">MOBILE APP</span>
+      <h3 class="modal-title" id="modalTitle">Project Name</h3>
+      <p class="modal-desc" id="modalDesc"></p>
 
-                <!-- Service 2: Mobile App Development -->
-                <div class="bg-brand-cardBg border border-slate-800 p-8 rounded-2xl hover:border-brand-600/50 transition-all duration-300 group">
-                    <div class="w-12 h-12 flex items-center justify-center bg-indigo-500/10 text-indigo-400 rounded-xl mb-6 group-hover:bg-brand-600 group-hover:text-white transition duration-300">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
-                        </svg>
-                    </div>
-                    <h3 class="text-xl font-bold text-white mb-3">Mobile App Development</h3>
-                    <p class="text-slate-400 text-sm leading-relaxed">
-                        Native and cross-platform mobile app creation that delivers seamless UI/UX, fast performance, and integration with device-specific features.
-                    </p>
-                </div>
+      <div class="modal-section">
+        <span class="mono modal-label">KEY FEATURES</span>
+        <ul class="feature-list" id="modalFeatures"></ul>
+      </div>
 
-                <!-- Service 3: No-Code App Development -->
-                <div class="bg-brand-cardBg border border-slate-800 p-8 rounded-2xl hover:border-brand-600/50 transition-all duration-300 group">
-                    <div class="w-12 h-12 flex items-center justify-center bg-purple-500/10 text-purple-400 rounded-xl mb-6 group-hover:bg-brand-600 group-hover:text-white transition duration-300">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path>
-                        </svg>
-                    </div>
-                    <h3 class="text-xl font-bold text-white mb-3">No-Code App Development</h3>
-                    <p class="text-slate-400 text-sm leading-relaxed">
-                        Accelerate your time-to-market with modern no-code solutions. We build highly scalable platforms without the traditional long-cycle coding times.
-                    </p>
-                </div>
+      <div class="modal-section">
+        <span class="mono modal-label">HIGHLIGHTS &amp; TOOLS</span>
+        <div class="modal-metrics" id="modalMetrics"></div>
+        <div class="project-tags" id="modalTags"></div>
+      </div>
 
-                <!-- Service 4: Business Automation -->
-                <div class="bg-brand-cardBg border border-slate-800 p-8 rounded-2xl hover:border-brand-600/50 transition-all duration-300 group">
-                    <div class="w-12 h-12 flex items-center justify-center bg-teal-500/10 text-teal-400 rounded-xl mb-6 group-hover:bg-brand-600 group-hover:text-white transition duration-300">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
-                        </svg>
-                    </div>
-                    <h3 class="text-xl font-bold text-white mb-3">Business Automation</h3>
-                    <p class="text-slate-400 text-sm leading-relaxed">
-                        Eliminate repetitive tasks. We design, configure, and implement custom logic flows and integrations to streamline your operational processes.
-                    </p>
-                </div>
+      <div class="modal-actions">
+        <a href="#contact" class="btn btn-primary" id="modalContactBtn">Build Something Similar</a>
+        <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-glass" id="modalPlayBtn" style="display:none;">
+          <span>Open on Google Play</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
 
-                <!-- Service 5: Photography & Creative Services -->
-                <div class="bg-brand-cardBg border border-slate-800 p-8 rounded-2xl hover:border-brand-600/50 transition-all duration-300 group md:col-span-2 lg:col-span-1">
-                    <div class="w-12 h-12 flex items-center justify-center bg-rose-500/10 text-rose-400 rounded-xl mb-6 group-hover:bg-brand-600 group-hover:text-white transition duration-300">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"></path>
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"></path>
-                        </svg>
-                    </div>
-                    <h3 class="text-xl font-bold text-white mb-3">Photography & Creative Services</h3>
-                    <p class="text-slate-400 text-sm leading-relaxed">
-                        To pair with your digital tools, we capture professional visuals and design strategic branding assets that accurately reflect your company's image.
-                    </p>
-                </div>
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-            </div>
-        </div>
-    </section>
-
-    <!-- Portfolio Section (Placeholder) -->
-    <section id="portfolio" class="py-20 relative">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-3xl mx-auto mb-16">
-                <h2 class="text-3xl font-bold tracking-tight text-white sm:text-4xl">Featured Projects</h2>
-                <p class="mt-4 text-slate-400">A brief glance at some of our recent software deployments and structural designs.</p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-                <!-- Project 1 -->
-                <div class="group relative bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden hover:border-slate-700 transition duration-300">
-                    <div class="h-64 bg-slate-800 flex items-center justify-center">
-                        <span class="text-slate-500 font-mono">[ Enterprise Platform Mockup ]</span>
-                    </div>
-                    <div class="p-6">
-                        <span class="text-xs font-semibold text-brand-400">Web Development / Automation</span>
-                        <h4 class="text-xl font-bold text-white mt-2 mb-1">Apex CRM Core</h4>
-                        <p class="text-slate-400 text-sm">Custom backend and client dashboard that unified internal customer relations and automated task assignments.</p>
-                    </div>
-                </div>
-
-                <!-- Project 2 -->
-                <div class="group relative bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden hover:border-slate-700 transition duration-300">
-                    <div class="h-64 bg-slate-800 flex items-center justify-center">
-                        <span class="text-slate-500 font-mono">[ Mobile App Mockup ]</span>
-                    </div>
-                    <div class="p-6">
-                        <span class="text-xs font-semibold text-brand-400">Mobile App Development</span>
-                        <h4 class="text-xl font-bold text-white mt-2 mb-1">FitTrack Native</h4>
-                        <p class="text-slate-400 text-sm">Cross-platform iOS and Android fitness app integrating live biometric feedback and progress data graphs.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Project Inquiry / Contact CTA -->
-    <section id="contact" class="py-20 bg-slate-900/60 border-t border-slate-800">
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="bg-gradient-to-br from-brand-cardBg to-brand-darkBg border border-slate-800 rounded-3xl p-8 sm:p-12 lg:p-16 relative overflow-hidden">
-                <div class="absolute top-0 right-0 w-64 h-64 bg-brand-600/10 rounded-full blur-3xl -z-10"></div>
-                
-                <div class="text-center max-w-2xl mx-auto">
-                    <h2 class="text-3xl font-extrabold text-white sm:text-4xl mb-4">Ready to Start Your Project?</h2>
-                    <p class="text-slate-400 mb-8">
-                        Let's collaborate to build software solutions that move your organization forward. Fill out the form below to share details about your goal.
-                    </p>
-
-                    <!-- Contact Form -->
-                    <form class="space-y-4 text-left max-w-md mx-auto">
-                        <div>
-                            <label for="name" class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">Name</label>
-                            <input type="text" id="name" placeholder="John Doe" class="w-full bg-slate-900 border border-slate-700/80 rounded-lg px-4 py-3 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-brand-600 transition duration-200">
-                        </div>
-                        <div>
-                            <label for="email" class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">Email Address</label>
-                            <input type="email" id="email" placeholder="john@example.com" class="w-full bg-slate-900 border border-slate-700/80 rounded-lg px-4 py-3 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-brand-600 transition duration-200">
-                        </div>
-                        <div>
-                            <label for="message" class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">Project Brief</label>
-                            <textarea id="message" rows="4" placeholder="Describe what you want to build..." class="w-full bg-slate-900 border border-slate-700/80 rounded-lg px-4 py-3 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-brand-600 transition duration-200"></textarea>
-                        </div>
-                        <button type="submit" class="w-full py-3 px-4 bg-brand-600 hover:bg-brand-700 text-white font-semibold rounded-lg shadow-lg shadow-brand-600/15 transition duration-200">
-                            Submit Inquiry
-                        </button>
-                    </form>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="border-t border-slate-800/80 bg-brand-darkBg/50 py-12">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-6">
-            <div class="flex items-center space-x-2">
-                <span class="text-xl font-black tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-indigo-500">ASWI AVX</span>
-            </div>
-            <p class="text-xs text-slate-500">
-                &copy; 2026 ASWI AVX. All rights reserved. Built for modern agility.
-            </p>
-        </div>
-    </footer>
-
-    <!-- Mobile Menu Toggle Script -->
-    <script>
-        const btn = document.getElementById('mobile-menu-btn');
-        const menu = document.getElementById('mobile-menu');
-
-        btn.addEventListener('click', () => {
-            menu.classList.toggle('hidden');
-        });
-    </script>
+  <script src="app.js"></script>
 </body>
 </html>
